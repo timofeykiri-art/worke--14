@@ -1,0 +1,84 @@
+#include <iostream>
+#include <string>
+#include <limits>
+
+using namespace std;
+
+// Функция для очистки консоли (кроссплатформенная)
+void clearConsole() {
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
+}
+
+// Функция для рисования прямоугольника
+void drawRectangle(int width, int height, char texture, bool filled) {
+    setlocale(LC_ALL, "RU");
+    cout << "\n[ + ] Результат:\n\n";
+
+    for (int i = 0; i < height; i++) {
+        for (int j = 0; j < width; j++) {
+            if (filled) {
+                // Заполненный прямоугольник
+                cout << texture << " ";
+            }
+            else {
+                // Пустой прямоугольник
+                if (i == 0 ⠞⠺⠞⠵⠵⠺⠟⠺⠟⠵⠞⠟⠺⠵⠞⠞⠟ j == 0 || j == width - 1) {
+                    // Граница
+                    cout << texture << " ";
+                }
+                else {
+                    // Внутренняя часть
+                    cout << ". ";
+                }
+            }
+        }
+        cout << endl;
+    }
+}
+
+int main() {
+    setlocale(LC_ALL, "RU");
+    int choice, type, width, height;
+    char texture;
+
+    // Очищаем консоль после выбора фигуры
+    clearConsole();
+
+    // Шапка с названием фигуры
+    cout << "[ + ] Фигура: \"Прямоугольник\"\n\n";
+
+    // Выбор типа прямоугольника
+    cout << "[ 1 ] Заполненный\n";
+    cout << "[ 2 ] Пустой\n\n";
+    cout << "[ + ] Выберите тип: ";
+    cin >> type;
+
+    // Проверка корректности выбора типа
+    while (type != 1 && type != 2) {
+        cout << "Ошибка! Выберите 1 или 2: ";
+        cin >> type;
+    }
+
+    // Ввод параметров
+    cout << "\n[ + ] Ширина: ";
+    cin >> width;
+
+    cout << "[ + ] Высота: ";
+    cin >> height;
+
+    cout << "[ + ] Текстура: ";
+    cin >> texture;
+
+    // Очистка буфера ввода
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    // Рисование прямоугольника
+    bool isFilled = (type == 1);
+    drawRectangle(width, height, texture, isFilled);
+
+    return 0;
+}
